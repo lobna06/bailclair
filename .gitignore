@@ -1,0 +1,23 @@
+# dependencies and builds
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets: API keys live only in n8n credentials
+.env
+.env.*
+!.env.example
+
+# heavy or regenerable artefacts
+*.mp4
+*.zip
+chunks_A_avec_vecteurs.json
+chunks_B_avec_vecteurs.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

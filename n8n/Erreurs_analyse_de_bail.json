@@ -1,0 +1,136 @@
+{
+  "id": "ffDQavttT9CX1oTx",
+  "name": "Erreurs analyse de bail",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "f4fb59f6-740a-48e6-9673-4df96bc85764",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a8167440-9a31-405c-a27a-45c1c8411d2b",
+      "name": "Marquer l'analyse en erreur",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "pMGw6pWvEwXHMWi6"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "analyse_id",
+              "condition": "eq",
+              "keyValue": "={{ String($json.execution.id) }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statut": "erreur",
+            "etape": "termine",
+            "resultat": "={{ JSON.stringify({ message: ($json.execution.error?.message || '').includes('quota') || ($json.execution.error?.message || '').includes('too many requests') ? 'Le quota gratuit de Gemini est atteint pour le moment. Réessayez plus tard.' : 'Le service d’analyse a rencontré une erreur. Réessayez dans quelques minutes.', detail: $json.execution.error?.message || '' }) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "analyse_id",
+              "displayName": "analyse_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etape",
+              "displayName": "etape",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "clause_courante",
+              "displayName": "clause_courante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_clauses",
+              "displayName": "total_clauses",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultat",
+              "displayName": "resultat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Marquer l'analyse en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodeGroups": [],
+  "versionId": "8a0a94a6-6659-4a7b-9629-1ce3707b338f",
+  "tags": []
+}
